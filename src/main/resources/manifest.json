@@ -1,0 +1,198 @@
+{
+  "schema": "aetherium:client_manifest",
+  "schemaVersion": 1,
+  "revision": 1,
+  "minecraft": "1.21.4",
+  "client": {
+    "modId": "aetherium_visuals",
+    "minVersion": "0.1.0",
+    "maxVersion": "*"
+  },
+  "assets": [],
+  "ui": {
+    "menus": [
+      {
+        "id": "player.main",
+        "components": [
+          {
+            "id": "button.profile",
+            "type": "button",
+            "label": "Perfil",
+            "visible": true,
+            "order": 10,
+            "action": {
+              "type": "open_screen",
+              "target": "player.profile"
+            }
+          },
+          {
+            "id": "button.inventory",
+            "type": "button",
+            "label": "Inventario",
+            "visible": true,
+            "order": 20,
+            "action": {
+              "type": "open_screen",
+              "target": "player.inventory"
+            }
+          },
+          {
+            "id": "button.races",
+            "type": "button",
+            "label": "Razas",
+            "visible": true,
+            "order": 30,
+            "action": {
+              "type": "open_screen",
+              "target": "player.races"
+            }
+          },
+          {
+            "id": "button.classes",
+            "type": "button",
+            "label": "Clases",
+            "visible": true,
+            "order": 40,
+            "action": {
+              "type": "open_screen",
+              "target": "player.classes"
+            }
+          },
+          {
+            "id": "button.skills",
+            "type": "button",
+            "label": "Habilidades",
+            "visible": true,
+            "order": 50,
+            "action": {
+              "type": "open_screen",
+              "target": "player.skills"
+            }
+          },
+          {
+            "id": "button.missions",
+            "type": "button",
+            "label": "Misiones",
+            "visible": true,
+            "order": 60,
+            "action": {
+              "type": "open_screen",
+              "target": "player.missions"
+            }
+          },
+          {
+            "id": "button.clans",
+            "type": "button",
+            "label": "Clanes",
+            "visible": true,
+            "order": 70,
+            "action": {
+              "type": "open_screen",
+              "target": "player.clans"
+            }
+          },
+          {
+            "id": "button.factions",
+            "type": "button",
+            "label": "Facciones",
+            "visible": true,
+            "order": 80,
+            "action": {
+              "type": "open_screen",
+              "target": "player.factions"
+            }
+          },
+          {
+            "id": "button.ranks",
+            "type": "button",
+            "label": "Rangos",
+            "visible": true,
+            "order": 90,
+            "action": {
+              "type": "open_screen",
+              "target": "player.ranks"
+            }
+          },
+          {
+            "id": "button.forge",
+            "type": "button",
+            "label": "Forja",
+            "visible": true,
+            "order": 100,
+            "action": {
+              "type": "open_screen",
+              "target": "module.forge"
+            }
+          },
+          {
+            "id": "button.bestiary",
+            "type": "button",
+            "label": "Bestiario",
+            "visible": true,
+            "order": 110,
+            "action": {
+              "type": "open_screen",
+              "target": "player.bestiary"
+            }
+          },
+          {
+            "id": "button.mounts",
+            "type": "button",
+            "label": "Monturas",
+            "visible": true,
+            "order": 120,
+            "action": {
+              "type": "open_screen",
+              "target": "player.mounts"
+            }
+          },
+          {
+            "id": "button.trade",
+            "type": "button",
+            "label": "Comercio",
+            "visible": true,
+            "order": 130,
+            "action": {
+              "type": "open_screen",
+              "target": "module.economy.shop"
+            }
+          },
+          {
+            "id": "button.world",
+            "type": "button",
+            "label": "Mundo",
+            "visible": true,
+            "order": 140,
+            "action": {
+              "type": "open_screen",
+              "target": "module.worlds"
+            }
+          },
+          {
+            "id": "button.deities",
+            "type": "button",
+            "label": "Dioses",
+            "visible": true,
+            "order": 150,
+            "action": {
+              "type": "open_screen",
+              "target": "module.divinities"
+            }
+          },
+          {
+            "id": "button.settings",
+            "type": "button",
+            "label": "Ajustes",
+            "visible": true,
+            "order": 160,
+            "action": {
+              "type": "open_screen",
+              "target": "player.settings"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "modules": []
+}
