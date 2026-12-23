@@ -1,0 +1,14 @@
+name: AETHERIUM-Control
+version: '${version}'
+main: com.aetherium.control.AetheriumControlPlugin
+api-version: '1.21'
+description: Distribuye configuraciones dinámicas a los mods cliente de AETHERIUM.
+commands:
+  aetheriumcontrol:
+    description: Administra la distribución de la interfaz de AETHERIUM.
+    usage: /aetheriumcontrol <reload|status>
+    permission: aetherium.control.admin
+permissions:
+  aetherium.control.admin:
+    description: Permite publicar y recargar la configuración dinámica de AETHERIUM.
+    default: op
