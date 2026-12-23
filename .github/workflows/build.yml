@@ -2,9 +2,9 @@ name: Build AETHERIUM CONTROL
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, "work/**" ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, "work/**" ]
   workflow_dispatch:
 
 jobs:
@@ -27,6 +27,6 @@ jobs:
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
-          name: aetherium-control-0.1.0
+          name: aetherium-control-0.2.0
           path: build/libs/*.jar
           if-no-files-found: error
