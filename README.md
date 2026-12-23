@@ -67,4 +67,24 @@ Se mantiene la regla acordada para AETHERIUM: integrar proyectos de alcusero y d
 
 ## Estado
 
-Esta primera documentación fija el contrato y la arquitectura. La implementación real del plugin, el protocolo cliente, el editor del panel y las pruebas de actualización en caliente se desarrollarán por etapas. No se considera funcional hasta compilar Paper y Fabric y probar un cambio real conectado al servidor.
+## Primera conexión implementada
+
+El repositorio ya contiene una primera versión ejecutable del plugin Paper:
+- Registra el canal de salida `aetherium:control`.
+- Carga `plugins/AETHERIUM-Control/manifest.json`.
+- Valida JSON, schema v1, revisión y límite de tamaño.
+- Envía el manifiesto al cliente al entrar el jugador.
+- Permite recargar y distribuir el manifiesto con `/aetheriumcontrol reload`.
+- Permite consultar estado con `/aetheriumcontrol status`.
+
+AETHERIUM-VISUAL ya registra el payload Fabric del canal, procesa el manifiesto y genera los botones visibles del menú principal desde `ui.menus[player.main].components`. La compilación de AETHERIUM-VISUAL terminó correctamente y generó su artefacto JAR.
+
+## Instalación de prueba
+
+1. Compilar e instalar el JAR de este repositorio en Paper 1.21.4.
+2. Instalar el JAR Fabric compatible de AETHERIUM-VISUAL en el cliente.
+3. Iniciar/reiniciar el servidor para que CONTROL cree `plugins/AETHERIUM-Control/manifest.json`.
+4. Entrar con el cliente Fabric; CONTROL envía el manifiesto automáticamente.
+5. Modificar el manifiesto y ejecutar `/aetheriumcontrol reload` para actualizar el menú de jugadores conectados.
+
+La compilación del plugin CONTROL y la prueba conectada en un servidor real siguen pendientes. La descarga y renderizado de imágenes dinámicas, la caché de recursos y las acciones reales de cada módulo todavía no forman parte de esta primera conexión.
