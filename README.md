@@ -10,7 +10,7 @@ Este proyecto será el **plugin Paper de control y distribución**. El cliente c
 
 ## Qué podrá actualizarse sin descargar un nuevo cliente
 
-- Imágenes, iconos, fondos, marcos, retratos y decoraciones.
+- Imágenes PNG/JPEG, iconos de botones y fondos del menú, con descarga HTTPS y caché local.
 - Temas, paletas, estilos y opciones de personalización.
 - Botones existentes: texto, icono, posición, orden, categoría, visibilidad y permisos.
 - Entradas de menú declarativas para módulos nuevos.
@@ -85,6 +85,6 @@ AETHERIUM-VISUAL ya registra el payload Fabric del canal, procesa el manifiesto 
 2. Instalar el JAR Fabric compatible de AETHERIUM-VISUAL en el cliente.
 3. Iniciar/reiniciar el servidor para que CONTROL cree `plugins/AETHERIUM-Control/manifest.json`.
 4. Entrar con el cliente Fabric; CONTROL envía el manifiesto automáticamente.
-5. Modificar el manifiesto y ejecutar `/aetheriumcontrol reload` para actualizar el menú de jugadores conectados.
+5. Añadir una imagen HTTPS al arreglo `assets`, referenciarla desde `ui.background` o `components[].icon`, y ejecutar `/aetheriumcontrol reload` para actualizar a los jugadores conectados.
 
-La compilación del plugin CONTROL y la prueba conectada en un servidor real siguen pendientes. La descarga y renderizado de imágenes dinámicas, la caché de recursos y las acciones reales de cada módulo todavía no forman parte de esta primera conexión.
+La compilación del plugin CONTROL y la prueba conectada en un servidor real siguen pendientes. La descarga y renderizado de imágenes dinámicas queda habilitada para fondos del menú e iconos de botones. Los recursos se validan con SHA-256, tamaño, dimensiones y formato antes de mostrarse. Las acciones reales de cada módulo siguen conectándose módulo por módulo.
