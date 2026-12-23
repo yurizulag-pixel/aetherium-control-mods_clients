@@ -17,14 +17,14 @@ Este documento define una configuración declarativa. No es código ejecutable.
   },
   "assets": [
     {
-      "id": "aetherium:profile_frame_01",
+      "id": "aetherium:menu_background",
       "type": "image/png",
-      "url": "https://assets.example.invalid/aetherium/profile-frame-01.png",
-      "sha256": "REPLACE_WITH_REAL_SHA256",
+      "url": "https://tu-dominio.example/aetherium/menu-background.png",
+      "sha256": "REEMPLAZAR_POR_SHA256_REAL_DE_64_CARACTERES",
       "size": 12345
     }
   ],
-  "ui": {
+  "ui": {\n    "background": "aetherium:menu_background",
     "menus": [
       {
         "id": "player.main",
@@ -49,7 +49,7 @@ Este documento define una configuración declarativa. No es código ejecutable.
 }
 ```
 
-Los valores del ejemplo son ilustrativos. No apuntan a recursos reales.
+Los valores del ejemplo son ilustrativos. No apuntan a recursos reales. Cada imagen referenciada debe declararse en `assets`. El cliente actual admite `image/png` y `image/jpeg`, hasta 2 MiB y 2048×2048 píxeles por imagen; la URL debe ser HTTPS y el SHA-256 debe coincidir con el archivo descargado.
 
 ## Componentes admitidos
 
@@ -69,12 +69,12 @@ CONTROL no ejecuta acciones de dominio. Las reenvía al adaptador registrado y P
 
 - HTTPS obligatorio.
 - SHA-256 obligatorio.
-- Lista de formatos permitidos: PNG, JPEG, WEBP y OGG solo cuando el cliente soporte el tipo.
+- Formatos habilitados en esta versión del cliente: PNG y JPEG.
 - Límites configurables de bytes y dimensiones.
 - No SVG activo, HTML, JavaScript, JAR ni archivos ejecutables.
 - El hash forma parte de la identidad de caché.
 - No reemplazar la última configuración válida hasta terminar todas las verificaciones.
 
-## Actualización
+## Configurar una imagen\n\n1. Publicar el archivo PNG/JPEG en una URL HTTPS directa.\n2. Calcular el SHA-256 del archivo y conocer su tamaño exacto en bytes.\n3. Añadir un objeto a `assets` con `id`, `type`, `url`, `sha256` y `size`.\n4. Para un fondo, asignar el ID a `ui.background`. Para un icono, asignarlo a `icon` en el botón correspondiente.\n5. Guardar `plugins/AETHERIUM-Control/manifest.json` y ejecutar `/aetheriumcontrol reload`.\n\nCONTROL valida los metadatos y las referencias antes de publicar. El cliente vuelve a comprobar HTTPS, tamaño, SHA-256 y dimensiones, guarda el recurso en `config/aetherium_visuals/dynamic-assets` y conserva la última imagen válida si falla una descarga.\n\n## Actualización
 
 El servidor envía primero revision + hash del manifiesto. El cliente compara, descarga diferencias y valida. Solo entonces activa la revisión completa. Si algo falla, conserva la anterior.
