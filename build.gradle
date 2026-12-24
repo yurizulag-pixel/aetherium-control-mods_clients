@@ -3,6 +3,7 @@ plugins {
 }
 
 group = 'com.aetherium.control'
+base { archivesName = 'aetherium-control' }
 version = '0.2.0'
 
 java {
