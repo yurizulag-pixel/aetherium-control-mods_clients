@@ -1,7 +1,7 @@
 name: AETHERIUM-Control
 version: '${version}'
 main: com.aetherium.control.AetheriumControlPlugin
-api-version: '1.21'
+api-version: '26.4.1'
 description: Distribuye configuraciones dinámicas a los mods cliente de AETHERIUM.
 commands:
   aetheriumcontrol:
