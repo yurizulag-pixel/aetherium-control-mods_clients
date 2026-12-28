@@ -1,6 +1,6 @@
 # AETHERIUM CONTROL — Mods & Clients
 
-Plugin central de control dinámico para el ecosistema AETHERIUM (Minecraft 1.21.4 / Java 21).
+Plugin central de control dinámico para el ecosistema AETHERIUM (Minecraft 26.4.1 / Java 25).
 
 ## Objetivo
 
@@ -81,7 +81,7 @@ AETHERIUM-VISUAL ya registra el payload Fabric del canal, procesa el manifiesto 
 
 ## Instalación de prueba
 
-1. Compilar e instalar el JAR de este repositorio en Paper 1.21.4.
+1. Compilar e instalar el JAR de este repositorio en Paper 26.4.1.
 2. Instalar el JAR Fabric compatible de AETHERIUM-VISUAL en el cliente.
 3. Iniciar/reiniciar el servidor para que CONTROL cree `plugins/AETHERIUM-Control/manifest.json`.
 4. Entrar con el cliente Fabric; CONTROL envía el manifiesto automáticamente.
