@@ -1,90 +1,29 @@
-# AETHERIUM CONTROL — Mods & Clients
+# AETHERIUM CONTROL Paper 0.9.2
 
-Plugin central de control dinámico para el ecosistema AETHERIUM (Minecraft 26.4.1 / Java 25).
+Plugin de distribución de manifiestos, pantallas y acciones de AETHERIUM para Paper 26.4.1 / Java 25.
 
-## Objetivo
+## Integración oficial
 
-Permitir que el servidor publique configuraciones, recursos visuales y definiciones de interfaz para los clientes compatibles, sin exigir una descarga del mod por cada cambio de imágenes, temas, botones, orden o visibilidad.
+- Cliente: AETHERIUM-VISUAL Fabric 0.9.11.
+- Interfaz de respaldo: AETHERIUM-PAPER-VISUAL 0.3.0.
+- Economía: AETHERIUM-ECONOMY-AC 0.16.1.
+- Canal de manifiesto: `aetherium:control`.
+- Tienda: recibe `aetherium:shop_request` y `aetherium:shop_buy`; consulta `NpcMarketApi` por Bukkit ServicesManager y no mantiene saldos propios.
+- Mercados de jugadores: obtiene metadatos mediante `NpcMarketApi.shops()`.
+- Subastas: reenvía las solicitudes `aetherium:auction_*` al puente autoritativo de Economy AC.
 
-Este proyecto será el **plugin Paper de control y distribución**. El cliente compatible (principalmente AETHERIUM-VISUAL) será el renderizador y aplicará las actualizaciones recibidas.
+Economy AC conserva la autoridad de AC, precios, stock, custodia, pagos, entregas y subastas. CONTROL no depende de Vault y no debe usar Vault para operaciones internas de AETHERIUM.
 
-## Qué podrá actualizarse sin descargar un nuevo cliente
+## Compatibilidad y arranque
 
-- Imágenes, iconos, fondos, marcos, retratos y decoraciones.
-- Temas, paletas, estilos y opciones de personalización.
-- Botones existentes: texto, icono, posición, orden, categoría, visibilidad y permisos.
-- Entradas de menú declarativas para módulos nuevos.
-- Configuraciones del HUD y de la Biblioteca Visual.
-- Mensajes, etiquetas y metadatos de módulos.
+El plugin declara Economy como dependencia opcional. Si Economy AC no está habilitado, el resto de CONTROL puede distribuir la interfaz y las funciones económicas muestran el estado no disponible; no se mantiene una economía duplicada.
 
-## Límite importante
+Paper Visual declara CONTROL como `softdepend`, por lo que se inicia después de este plugin cuando ambos están instalados. Vault es opcional y solo lo consume Economy AC para compatibilidad con plugins externos.
 
-El sistema no descargará ni ejecutará código Java arbitrario en el cliente. Un botón nuevo podrá aparecer dinámicamente si usa un tipo de componente y una acción que el cliente ya conoce. Para una función completamente nueva que requiera lógica de cliente, un nuevo renderer, una pantalla especial o un protocolo nuevo, sí hará falta actualizar AETHERIUM-VISUAL (o su runtime compartido).
+## Compilar
 
-Las acciones sensibles siempre se ejecutan y validan en Paper. Nunca se permitirá que una configuración visual ejecute comandos arbitrarios del servidor.
+```bash
+gradle clean build --no-daemon
+```
 
-## Arquitectura
-
-1. **AETHERIUM CONTROL (este repositorio, Paper):** administra versiones de configuración, catálogo de recursos, módulos, permisos y publicación.
-2. **AETHERIUM-VISUAL (Fabric):** recibe el manifiesto, descarga recursos aprobados, los almacena en caché y renderiza los componentes declarativos.
-3. **AETHERIUM-CORE:** descubrimiento de módulos y contratos comunes del ecosistema.
-4. **Plugins de dominio:** registran sus secciones y acciones mediante adaptadores explícitos. Cada plugin conserva la autoridad de sus datos.
-
-## Protocolo y distribución
-
-- Canal de integración reservado: `aetherium:control`.
-- Manifiestos JSON versionados, con esquema y compatibilidad declarados.
-- Recursos con SHA-256, tamaño máximo, tipo MIME permitido y URL HTTPS.
-- Descarga incremental: solo recursos cuyo hash cambió.
-- Caché local y fallback a la última configuración válida.
-- Publicación atómica: validar el manifiesto completo antes de activarlo.
-- Compatibilidad explícita de versión mínima/máxima del cliente.
-- Los clientes rechazan manifiestos inválidos, recursos no permitidos o versiones incompatibles.
-
-## Flujo de actualización
-
-1. El administrador modifica la configuración desde el panel de Arquitecto o los archivos de control.
-2. CONTROL valida la configuración y publica una nueva revisión.
-3. El servidor notifica a los clientes conectados.
-4. AETHERIUM-VISUAL descarga únicamente los recursos nuevos o modificados.
-5. El cliente aplica la configuración sin reiniciar Minecraft, si el tipo de cambio lo permite.
-6. Si falla la descarga o validación, mantiene la última versión válida.
-
-## Seguridad
-
-- Solo administradores autorizados pueden publicar cambios.
-- El manifiesto no contiene contraseñas ni secretos.
-- No se aceptan scripts, clases Java, JAR, comandos de consola ni código ejecutable como recursos.
-- Los botones solo invocan IDs de acciones previamente registradas y autorizadas.
-- Cada acción se valida en el plugin propietario del módulo.
-- Los recursos se validan por hash, tamaño, formato y origen permitido.
-- Se registra quién publicó cada revisión y cuándo.
-- La interfaz del jugador no revela herramientas del panel Arquitecto.
-
-## Alcance de cuentas y repositorios
-
-Se mantiene la regla acordada para AETHERIUM: integrar proyectos de alcusero y darcus; de los repositorios de Yuri, únicamente Skill-Forge. Este repositorio de CONTROL es el componente de distribución/configuración y no amplía esa autorización.
-
-## Estado
-
-## Primera conexión implementada
-
-El repositorio ya contiene una primera versión ejecutable del plugin Paper:
-- Registra el canal de salida `aetherium:control`.
-- Carga `plugins/AETHERIUM-Control/manifest.json`.
-- Valida JSON, schema v1, revisión y límite de tamaño.
-- Envía el manifiesto al cliente al entrar el jugador.
-- Permite recargar y distribuir el manifiesto con `/aetheriumcontrol reload`.
-- Permite consultar estado con `/aetheriumcontrol status`.
-
-AETHERIUM-VISUAL ya registra el payload Fabric del canal, procesa el manifiesto y genera los botones visibles del menú principal desde `ui.menus[player.main].components`. La compilación de AETHERIUM-VISUAL terminó correctamente y generó su artefacto JAR.
-
-## Instalación de prueba
-
-1. Compilar e instalar el JAR de este repositorio en Paper 26.4.1.
-2. Instalar el JAR Fabric compatible de AETHERIUM-VISUAL en el cliente.
-3. Iniciar/reiniciar el servidor para que CONTROL cree `plugins/AETHERIUM-Control/manifest.json`.
-4. Entrar con el cliente Fabric; CONTROL envía el manifiesto automáticamente.
-5. Modificar el manifiesto y ejecutar `/aetheriumcontrol reload` para actualizar el menú de jugadores conectados.
-
-La compilación del plugin CONTROL y la prueba conectada en un servidor real siguen pendientes. La descarga y renderizado de imágenes dinámicas, la caché de recursos y las acciones reales de cada módulo todavía no forman parte de esta primera conexión.
+El artefacto generado es `build/libs/aetherium-control-0.9.2.jar`.

@@ -9,7 +9,7 @@ Este documento define una configuración declarativa. No es código ejecutable.
   "schema": "aetherium:client_manifest",
   "schemaVersion": 1,
   "revision": 1,
-  "minecraft": "1.21.4",
+  "minecraft": "26.4.1",
   "client": {
     "modId": "aetherium_visuals",
     "minVersion": "0.1.0",
@@ -78,3 +78,25 @@ CONTROL no ejecuta acciones de dominio. Las reenvía al adaptador registrado y P
 ## Actualización
 
 El servidor envía primero revision + hash del manifiesto. El cliente compara, descarga diferencias y valida. Solo entonces activa la revisión completa. Si algo falla, conserva la anterior.
+
+## Temporadas y flechas (Visual 0.9.7)
+
+`season` (opcional) lo genera CONTROL desde `temporadas.yml`: `id`, `nombre` y, opcionalmente,
+`tema`, `borde`, `adorno`, `fondo`, `flecha`, `estela` por nombre. `fondo` y `flecha` admiten
+`fondo:archivo` y `flecha:archivo` para imágenes del servidor. Los nombres desconocidos se ignoran.
+La temporada se muestra sobre la elección del jugador sin borrarla y él puede apagarla.
+
+Las imágenes de `imagenes/flechas/` viajan en `assets` con `kind: "flecha"` y `layout: [x, y]` opcional.
+No se envían sonidos ni código.
+
+## Interfaces y reemplazos (Visual 0.9.8)
+
+`screens` sale de `interfaces.yml` (cuadros, imágenes, textos y botones; las acciones siguen
+limitadas a `config.yml`). Assets `kind: "imagen"` son imágenes de esas interfaces y
+`kind: "reemplazo"` sustituye una textura del mod mientras dura la conexión.
+El canal `aetherium:open_screen` pide abrir una interfaz por su nombre.
+
+## GIF animados (Visual 0.9.9)
+
+CONTROL convierte los `.gif` de fondos, flechas e interfaz en un PNG con los cuadros en cuadrícula
+(máx. 32) y añade `frames`, `columns` y `delay` (ms) al asset.

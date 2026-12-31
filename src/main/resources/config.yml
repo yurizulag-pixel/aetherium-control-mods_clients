@@ -1,0 +1,73 @@
+# AETHERIUM CONTROL
+# Imágenes: copia archivos PNG (máx. 2 MB, 2048 px) en
+#   plugins/AETHERIUM-Control/imagenes/fondos/
+#   plugins/AETHERIUM-Control/imagenes/marcos/
+#   plugins/AETHERIUM-Control/imagenes/flechas/   (flechas del ratón; recomendado 64×64 con fondo transparente)
+# Los temas de temporada se configuran en temporadas.yml.
+# y ejecuta /aetheriumcontrol reload
+# En fondos, flechas e interfaz también valen GIF animados (hasta 16 MB; se reducen solos).
+
+# Velocidad de los GIF: 1.0 la original, 0.5 la mitad.
+gifs:
+  velocidad: 1.0
+
+# Opcional, solo para marcos cuyo círculo o filas no coincidan con el Marco 01.
+# Siete fracciones: centro X, centro Y, radio, inicio X texto, fin X texto, Y primera fila, Y última fila.
+marcos: {}
+#  navidad: [0.28, 0.55, 0.17, 0.54, 0.85, 0.45, 0.85]
+
+# Botones interactivos. En manifest.json el botón usa
+#   "action": {"type": "send_module_action", "target": "evento"}
+# El comando lo ejecuta el propio jugador, con sus permisos.
+acciones:
+  evento:
+    comando: "warp evento"
+    permiso: ""
+
+# Ventajas que se muestran al pulsar cada icono de rango. Escribe una línea por ventaja:
+#   F:
+#     - "Primera ventaja"
+#     - "Segunda ventaja"
+# Este texto es informativo: el efecto de cada ventaja lo debe aplicar el plugin correspondiente.
+rangos:
+  F: []
+  E: []
+  D: []
+  C: []
+  B: []
+  A: []
+  S: []
+  SS: []
+  SSS: []
+  SSS_PLUS: []
+  LEGENDARIO: []
+  MITICO: []
+
+# Botones dentro de cada sección del menú (máx. 6 por sección). El comando lo ejecuta el jugador.
+secciones:
+  market:
+    - { nombre: "Ver ofertas", comando: "mercado ver" }
+    - { nombre: "Mis ofertas", comando: "mercado mis" }
+    - { nombre: "Reclamar objetos", comando: "mercado reclamar" }
+  profile:
+    - { nombre: "Ver mi perfil", comando: "aeperfil" }
+    - { nombre: "Mi rango", comando: "aerank info" }
+  shop:
+    - { nombre: "Mi saldo", comando: "saldo" }
+    - { nombre: "Historial", comando: "historial" }
+    - { nombre: "Reclamar entregas", comando: "tienda reclamar" }
+  worlds:
+    - { nombre: "Mundo Celestial", comando: "aw celestial" }
+    - { nombre: "Mundo Dracónico", comando: "aw draconic" }
+    - { nombre: "Lobby", comando: "aw lobby" }
+    - { nombre: "Spawn", comando: "aw spawn" }
+
+# Avisos automáticos en pantalla.
+avisos:
+  rango: true
+  nivel_de_clase: true
+
+# Tienda visual. El id es el de un mercado ya creado en Economy
+# (por ejemplo, los que lista AETHERIUM-CIVILIZATIONS). Máx. 6.
+tiendas:
+  - { id: "aetherium:vanilla", nombre: "Tienda general" }

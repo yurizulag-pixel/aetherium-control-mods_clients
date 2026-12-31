@@ -1,0 +1,25 @@
+# Interfaces propias. Después de editar: /aetheriumcontrol reload
+# Se abren desde el menú (menu: true) o con: /aetheriumcontrol abrir <jugador|todos> <nombre>
+#
+# Imágenes: copia los PNG en imagenes/interfaz/ y úsalos como "imagen:archivo".
+# Fondo: "fondo:archivo" (de imagenes/fondos/) o el nombre de un fondo del mod.
+# Posiciones y tamaños (x, y, ancho, alto): porcentaje de la pantalla, de 0 a 100.
+#
+# Tipos de elemento:
+#   cuadro  recuadro semitransparente
+#   imagen  una imagen (no se deforma)
+#   texto   un texto; "ancho" indica dónde salta de línea
+#   boton   con "accion" (una de "acciones" en config.yml) o "abrir" (otra interfaz).
+#           Con "imagen" y sin "texto", el botón es la propia imagen.
+interfaces:
+  ejemplo:
+    titulo: "Eventos"
+    descripcion: "Novedades"
+    menu: false        # pon true para que aparezca como botón en el menú (tecla E)
+    icono: ""          # p. ej. "imagen:gato"
+    fondo: ""
+    elementos:
+      - { tipo: cuadro, x: 6, y: 14, ancho: 40, alto: 72 }
+      - { tipo: imagen, imagen: "imagen:gato", x: 8, y: 17, ancho: 36, alto: 66 }
+      - { tipo: texto, texto: "Torneo del sábado a las 20:00. ¡Te esperamos!", x: 52, y: 22, ancho: 40, color: "#FFE27A" }
+      - { tipo: boton, texto: "Ir al evento", accion: "evento", x: 52, y: 55, ancho: 30, alto: 9 }

@@ -1,0 +1,47 @@
+# Temas de temporada de AETHERIUM. Los jugadores los reciben sin descargar otro jar.
+#
+# activa:
+#   ninguna   no se envía ninguna temporada (predeterminado)
+#   auto      la que corresponda a la fecha de hoy según "desde" y "hasta"
+#   navidad   fuerza esa temporada en cualquier fecha (sirve para eventos propios)
+# Después de editar: /aetheriumcontrol reload
+activa: ninguna
+
+# Zona horaria usada para las fechas.
+zona: "America/Argentina/Buenos_Aires"
+
+# Cada campo es opcional: si no lo pones, el jugador conserva el suyo.
+#   tema, borde, adorno, estela: el nombre tal como aparece en la Biblioteca Visual.
+#   fondo:  nombre de un fondo del mod, o "fondo:archivo" para imagenes/fondos/archivo.png
+#   flecha: nombre de una flecha del mod, o "flecha:archivo" para imagenes/flechas/archivo.png
+# El jugador puede cambiar cualquiera de estas opciones o apagar la temporada.
+temporadas:
+  navidad:
+    nombre: "Navidad"
+    desde: "12-01"
+    hasta: "01-06"
+    tema: "Carmesí"
+    borde: "Estrellas"
+    adorno: "Copos de nieve"
+    fondo: "Navidad · Campamento"
+    flecha: "Escarcha"
+    estela: "Nieve"
+  halloween:
+    nombre: "Halloween"
+    desde: "10-15"
+    hasta: "11-02"
+    tema: "Lava"
+    borde: "Llamas"
+    adorno: "Alas de demonio"
+    fondo: "Súcubo"
+    flecha: "Fantasmín"
+    estela: "Murciélagos"
+  san_valentin:
+    nombre: "San Valentín"
+    desde: "02-07"
+    hasta: "02-15"
+    tema: "Sakura"
+    borde: "Corazones"
+    adorno: "Corazones"
+    flecha: "Conejita"
+    estela: "Corazones"
